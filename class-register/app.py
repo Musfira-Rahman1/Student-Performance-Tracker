@@ -2,6 +2,7 @@ import sqlite3
 import streamlit as st
 import db
 import marks
+import dashboard
 
 st.set_page_config(page_title="Class register")
 db.init()
@@ -55,3 +56,4 @@ if rows:
     st.dataframe(rows, hide_index=True,
                  column_config={"roll_no": "Roll no.", "name": "Name"})
 marks.show(class_id)
+dashboard.show(class_id)
