@@ -7,6 +7,7 @@ import db
 import marks
 import students
 import attendance
+import reminders
 
 st.set_page_config(page_title="Class register")
 db.init()
@@ -26,12 +27,16 @@ def dashboard_page():
 def attendance_page():
     attendance.show(class_id)
 
+def reminders_page():
+    reminders.show(class_id)
+
 
 page = st.navigation([
     st.Page(students_page, title="Students", default=True),
     st.Page(marks_page, title="Marks"),
     st.Page(attendance_page, title="Attendance"),
     st.Page(dashboard_page, title="Dashboard"),
+    st.Page(reminders_page, title="Reminders")
 ])
 
 with st.sidebar:
