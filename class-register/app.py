@@ -6,6 +6,7 @@ import dashboard
 import db
 import marks
 import students
+import attendance
 
 st.set_page_config(page_title="Class register")
 db.init()
@@ -22,10 +23,14 @@ def marks_page():
 def dashboard_page():
     dashboard.show(class_id)
 
+def attendance_page():
+    attendance.show(class_id)
+
 
 page = st.navigation([
     st.Page(students_page, title="Students", default=True),
     st.Page(marks_page, title="Marks"),
+    st.Page(attendance_page, title="Attendance"),
     st.Page(dashboard_page, title="Dashboard"),
 ])
 
